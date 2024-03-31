@@ -28,9 +28,9 @@
     autoStart = false;
     extraOptions = [
       "--network-alias=traefik"
-      "--network=myproject-test1:alias=my-container"
-      "--network=myproject-test2"
-      "--network=myproject-test3"
+      "--network=myproject_test1:alias=my-container"
+      "--network=test2"
+      "--network=test3"
     ];
   };
   systemd.services."podman-traefik" = {
@@ -38,11 +38,15 @@
       Restart = lib.mkOverride 500 "always";
     };
     after = [
-      "podman-network-myproject-test1.service"
+      "podman-network-myproject_test1.service"
+      "podman-network-test2.service"
+      "podman-network-test3.service"
       "podman-volume-test1.service"
     ];
     requires = [
-      "podman-network-myproject-test1.service"
+      "podman-network-myproject_test1.service"
+      "podman-network-test2.service"
+      "podman-network-test3.service"
       "podman-volume-test1.service"
     ];
     partOf = [
@@ -54,15 +58,15 @@
   };
 
   # Networks
-  systemd.services."podman-network-myproject-test1" = {
+  systemd.services."podman-network-myproject_test1" = {
     path = [ pkgs.podman ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
-      ExecStop = "${pkgs.podman}/bin/podman network rm -f myproject-test1";
+      ExecStop = "${pkgs.podman}/bin/podman network rm -f myproject_test1";
     };
     script = ''
-      podman network inspect myproject-test1 || podman network create myproject-test1
+      podman network inspect myproject_test1 || podman network create myproject_test1
     '';
     partOf = [ "podman-compose-myproject-root.target" ];
     wantedBy = [ "podman-compose-myproject-root.target" ];

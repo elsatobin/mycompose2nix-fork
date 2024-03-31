@@ -20,9 +20,9 @@
     extraOptions = [
       "--network-alias=my-container"
       "--network-alias=traefik"
-      "--network=myproject-test1"
-      "--network=myproject-test2"
-      "--network=myproject-test3"
+      "--network=myproject_test1"
+      "--network=myproject_test2"
+      "--network=myproject_test3"
     ];
   };
   systemd.services."docker-traefik" = {
@@ -33,14 +33,14 @@
       RestartSteps = lib.mkOverride 500 9;
     };
     after = [
-      "docker-network-myproject-test1.service"
-      "docker-network-myproject-test2.service"
-      "docker-network-myproject-test3.service"
+      "docker-network-myproject_test1.service"
+      "docker-network-myproject_test2.service"
+      "docker-network-myproject_test3.service"
     ];
     requires = [
-      "docker-network-myproject-test1.service"
-      "docker-network-myproject-test2.service"
-      "docker-network-myproject-test3.service"
+      "docker-network-myproject_test1.service"
+      "docker-network-myproject_test2.service"
+      "docker-network-myproject_test3.service"
     ];
     partOf = [
       "docker-compose-myproject-root.target"
@@ -51,41 +51,41 @@
   };
 
   # Networks
-  systemd.services."docker-network-myproject-test1" = {
+  systemd.services."docker-network-myproject_test1" = {
     path = [ pkgs.docker ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
-      ExecStop = "${pkgs.docker}/bin/docker network rm -f myproject-test1";
+      ExecStop = "${pkgs.docker}/bin/docker network rm -f myproject_test1";
     };
     script = ''
-      docker network inspect myproject-test1 || docker network create myproject-test1 --internal
+      docker network inspect myproject_test1 || docker network create myproject_test1 --internal
     '';
     partOf = [ "docker-compose-myproject-root.target" ];
     wantedBy = [ "docker-compose-myproject-root.target" ];
   };
-  systemd.services."docker-network-myproject-test2" = {
+  systemd.services."docker-network-myproject_test2" = {
     path = [ pkgs.docker ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
-      ExecStop = "${pkgs.docker}/bin/docker network rm -f myproject-test2";
+      ExecStop = "${pkgs.docker}/bin/docker network rm -f myproject_test2";
     };
     script = ''
-      docker network inspect myproject-test2 || docker network create myproject-test2
+      docker network inspect myproject_test2 || docker network create myproject_test2
     '';
     partOf = [ "docker-compose-myproject-root.target" ];
     wantedBy = [ "docker-compose-myproject-root.target" ];
   };
-  systemd.services."docker-network-myproject-test3" = {
+  systemd.services."docker-network-myproject_test3" = {
     path = [ pkgs.docker ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
-      ExecStop = "${pkgs.docker}/bin/docker network rm -f myproject-test3";
+      ExecStop = "${pkgs.docker}/bin/docker network rm -f myproject_test3";
     };
     script = ''
-      docker network inspect myproject-test3 || docker network create myproject-test3
+      docker network inspect myproject_test3 || docker network create myproject_test3
     '';
     partOf = [ "docker-compose-myproject-root.target" ];
     wantedBy = [ "docker-compose-myproject-root.target" ];
