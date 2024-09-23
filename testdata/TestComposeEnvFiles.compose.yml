@@ -2,10 +2,10 @@ services:
   first:
     image: nginx:latest
     env_file:
-      - ./testdata/TestComposeEnvFiles.first.env
+      - ./testdata/first.env
       - path: ./override.env
         required: false
   second:
     image: nginx:latest
     env_file:
-      - ./testdata/TestComposeEnvFiles.second.env
+      - ./testdata/second.env
