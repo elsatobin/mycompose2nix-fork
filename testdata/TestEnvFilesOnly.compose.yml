@@ -1,6 +1,8 @@
 services:
   first:
     image: nginx:latest
+    environment:
+      PUID: ${PUID}
     env_file:
       - ./testdata/first.env
       - path: ./override.env
